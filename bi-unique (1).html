@@ -1,0 +1,1123 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BI UNIQUE — Caftans Modernes Marocains · Marrakech</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --fuchsia: #E8265A;
+  --fuchsia-clair: #F4819C;
+  --fuchsia-fonce: #B01A41;
+  --orange: #E8762A;
+  --bleu: #5B7EC9;
+  --bleu-clair: #8DAEE8;
+  --dore: #C9963A;
+  --dore-clair: #F0C86A;
+  --ivoire: #FAF7F2;
+  --sable: #F0E8D8;
+  --brun: #2C1A12;
+  --gris: #6A5A50;
+  --blanc: #FFFFFF;
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Jost', sans-serif;
+  background: var(--ivoire);
+  color: var(--brun);
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem 3.5rem;
+  background: rgba(250,247,242,0.95);
+  backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(201,150,58,0.2);
+}
+.nav-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.3em;
+  color: var(--brun);
+  text-decoration: none;
+}
+.nav-logo span { color: var(--fuchsia); }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a {
+  font-size: 0.68rem;
+  font-weight: 400;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--gris);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.nav-links a:hover { color: var(--fuchsia); }
+.nav-cta {
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--blanc);
+  background: var(--fuchsia);
+  border: none;
+  padding: 0.65rem 1.6rem;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+.nav-cta:hover { background: var(--fuchsia-fonce); }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  padding-top: 4.5rem;
+  overflow: hidden;
+}
+.hero-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 5rem 4rem 5rem 5rem;
+  background: var(--ivoire);
+}
+.hero-tag {
+  font-size: 0.62rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--fuchsia);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.2s forwards;
+}
+.hero-titre {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(3rem, 5.5vw, 5.5rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--brun);
+  margin-bottom: 1.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.4s forwards;
+}
+.hero-titre em {
+  font-style: italic;
+  color: var(--fuchsia);
+}
+.hero-desc {
+  font-size: 0.85rem;
+  font-weight: 300;
+  line-height: 1.9;
+  color: var(--gris);
+  max-width: 380px;
+  margin-bottom: 2.5rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.6s forwards;
+}
+.hero-btns {
+  display: flex;
+  gap: 1rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 0.8s forwards;
+}
+.btn-p {
+  background: var(--fuchsia);
+  color: #fff;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 1rem 2.2rem;
+  text-decoration: none;
+  font-weight: 400;
+  transition: all 0.3s;
+}
+.btn-p:hover { background: var(--fuchsia-fonce); transform: translateY(-2px); }
+.btn-s {
+  color: var(--brun);
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 1rem 2.2rem;
+  text-decoration: none;
+  border: 1px solid rgba(44,26,18,0.25);
+  font-weight: 300;
+  transition: all 0.3s;
+}
+.btn-s:hover { border-color: var(--fuchsia); color: var(--fuchsia); }
+
+.hero-badges {
+  display: flex;
+  gap: 1rem;
+  margin-top: 3rem;
+  opacity: 0;
+  animation: fadeUp 0.8s 1s forwards;
+}
+.hero-badge {
+  font-size: 0.6rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: var(--gris);
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.hero-badge::before {
+  content: '';
+  display: block;
+  width: 16px;
+  height: 1px;
+  background: var(--dore);
+}
+
+/* PHOTO HERO */
+.hero-right {
+  position: relative;
+  overflow: hidden;
+}
+.hero-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  display: block;
+}
+.hero-photo-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, var(--ivoire) 0%, transparent 15%);
+}
+.hero-photo-badge {
+  position: absolute;
+  bottom: 2rem;
+  right: 2rem;
+  background: rgba(250,247,242,0.92);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(201,150,58,0.3);
+  padding: 1rem 1.5rem;
+  text-align: center;
+}
+.hero-photo-badge p {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--brun);
+  margin-bottom: 0.2rem;
+}
+.hero-photo-badge span {
+  font-size: 0.58rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--fuchsia);
+}
+
+/* BANDE */
+.bande {
+  background: linear-gradient(135deg, var(--fuchsia), var(--orange), var(--bleu));
+  padding: 0.9rem 0;
+  overflow: hidden;
+}
+.bande-inner {
+  display: flex;
+  gap: 3rem;
+  animation: scroll 22s linear infinite;
+  white-space: nowrap;
+}
+.bande span {
+  font-size: 0.6rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.9);
+  font-weight: 400;
+}
+.bande .sep { opacity: 0.5; }
+
+/* COLLECTION */
+#collection { padding: 7rem 5rem; max-width: 1280px; margin: 0 auto; }
+.section-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 4rem;
+}
+.section-tag {
+  font-size: 0.6rem;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: var(--fuchsia);
+  margin-bottom: 0.8rem;
+}
+.section-titre {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 400;
+  line-height: 1.2;
+  color: var(--brun);
+}
+.section-titre em { font-style: italic; color: var(--fuchsia); }
+.voir-tout {
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fuchsia);
+  text-decoration: none;
+  border-bottom: 1px solid var(--fuchsia);
+  padding-bottom: 2px;
+}
+
+/* GRILLE */
+.grille {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: 2px;
+}
+.produit { position: relative; overflow: hidden; cursor: pointer; }
+.produit:first-child { grid-row: span 2; }
+.produit-img-wrap {
+  overflow: hidden;
+  position: relative;
+  background: var(--sable);
+}
+.produit:first-child .produit-img-wrap { height: 100%; }
+.produit:not(:first-child) .produit-img-wrap { aspect-ratio: 4/3; }
+
+.produit-couleur {
+  width: 100%;
+  height: 100%;
+  min-height: 260px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+  position: relative;
+}
+.produit:hover .produit-couleur { transform: scale(1.05); }
+
+/* Couleurs des cartes */
+.c1 { background: linear-gradient(135deg, #E8265A 0%, #C01040 50%, #8B0A2A 100%); }
+.c2 { background: linear-gradient(135deg, #1A2A5A 0%, #0A1535 100%); }
+.c3 { background: linear-gradient(135deg, #5A3A0A 0%, #2A1800 100%); }
+.c4 { background: linear-gradient(135deg, #1A3A1A 0%, #0A2010 100%); }
+.c5 { background: linear-gradient(135deg, #3A0A5A 0%, #1A0035 100%); }
+
+.produit-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(44,26,18,0.75) 0%, transparent 50%);
+  opacity: 0;
+  transition: opacity 0.4s;
+  display: flex;
+  align-items: flex-end;
+  padding: 1.5rem;
+}
+.produit:hover .produit-overlay { opacity: 1; }
+.produit-btn {
+  width: 100%;
+  background: var(--fuchsia);
+  color: #fff;
+  border: none;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.8rem;
+  cursor: pointer;
+  transition: background 0.3s;
+}
+.produit-btn:hover { background: var(--fuchsia-fonce); }
+.produit-badge {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: var(--fuchsia);
+  color: #fff;
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.7rem;
+  z-index: 2;
+}
+.produit-info { padding: 1.1rem 0 0.4rem; }
+.produit-nom {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-weight: 400;
+  color: var(--brun);
+  margin-bottom: 0.25rem;
+}
+.produit-sub {
+  font-size: 0.68rem;
+  color: var(--gris);
+  font-weight: 300;
+  margin-bottom: 0.4rem;
+}
+.produit-prix {
+  font-size: 0.82rem;
+  color: var(--fuchsia-fonce);
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+/* Silhouette SVG dans les cartes */
+.caftan-svg {
+  width: 55%;
+  max-width: 200px;
+  opacity: 0.85;
+}
+
+/* HISTOIRE */
+#histoire {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 600px;
+}
+.histoire-image {
+  position: relative;
+  overflow: hidden;
+}
+.histoire-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+.histoire-image-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, transparent 70%, var(--sable) 100%);
+}
+
+.histoire-contenu {
+  background: var(--sable);
+  padding: 6rem 5rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.histoire-contenu .section-tag { margin-bottom: 0.8rem; }
+.histoire-contenu .section-titre { margin-bottom: 2rem; }
+.histoire-texte {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gris);
+  line-height: 1.8;
+  margin-bottom: 2rem;
+  border-left: 2px solid var(--dore);
+  padding-left: 1.5rem;
+}
+.histoire-desc {
+  font-size: 0.82rem;
+  font-weight: 300;
+  line-height: 1.9;
+  color: var(--gris);
+  margin-bottom: 2.5rem;
+}
+.histoire-liste {
+  list-style: none;
+}
+.histoire-liste li {
+  font-size: 0.72rem;
+  font-weight: 300;
+  color: var(--gris);
+  padding: 0.8rem 0;
+  border-bottom: 1px solid rgba(201,150,58,0.2);
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  letter-spacing: 0.03em;
+}
+.histoire-liste li::before {
+  content: '';
+  display: block;
+  width: 18px;
+  height: 1px;
+  background: var(--fuchsia);
+  flex-shrink: 0;
+}
+
+/* VALEURS */
+#valeurs {
+  background: var(--brun);
+  padding: 7rem 5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+#valeurs::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 50%, rgba(232,38,90,0.12) 0%, transparent 60%),
+              radial-gradient(ellipse at 70% 50%, rgba(91,126,201,0.1) 0%, transparent 60%);
+}
+#valeurs .section-tag { color: var(--dore); position: relative; z-index: 1; }
+#valeurs .section-titre { color: var(--ivoire); position: relative; z-index: 1; margin: 0 auto 1rem; }
+.valeurs-grille {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  max-width: 860px;
+  margin: 4rem auto 0;
+  position: relative;
+  z-index: 1;
+}
+.valeur-icone {
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 1rem;
+  opacity: 0.75;
+}
+.valeur-titre {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--dore-clair);
+  margin-bottom: 0.6rem;
+}
+.valeur-texte {
+  font-size: 0.72rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: rgba(250,247,242,0.5);
+}
+
+/* TEMOIGNAGES */
+#temoignages { padding: 7rem 5rem; max-width: 1100px; margin: 0 auto; text-align: center; }
+.temoignages-grille {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 1.5rem;
+  margin-top: 4rem;
+}
+.temoignage {
+  background: var(--blanc);
+  border: 1px solid rgba(201,150,58,0.15);
+  padding: 2.2rem;
+  text-align: left;
+  position: relative;
+}
+.temoignage::before {
+  content: '\201C';
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  line-height: 0;
+  color: var(--fuchsia);
+  opacity: 0.25;
+  position: absolute;
+  top: 2rem;
+  left: 1.5rem;
+}
+.temoignage-texte {
+  font-family: 'Playfair Display', serif;
+  font-size: 1rem;
+  font-style: italic;
+  color: var(--brun);
+  line-height: 1.7;
+  margin-bottom: 1.2rem;
+  position: relative;
+  z-index: 1;
+}
+.etoiles { color: var(--fuchsia); font-size: 0.7rem; margin-bottom: 0.4rem; }
+.temoignage-auteur {
+  font-size: 0.62rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--dore);
+  font-weight: 500;
+}
+
+/* CONTACT */
+#contact {
+  background: linear-gradient(135deg, var(--fuchsia) 0%, #C01040 40%, #8B0A2A 100%);
+  padding: 6rem 5rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+#contact::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='50' height='50' viewBox='0 0 50 50' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M25 0 L32 18 L50 25 L32 32 L25 50 L18 32 L0 25 L18 18Z' fill='rgba(255,255,255,0.05)'/%3E%3C/svg%3E") center;
+  background-size: 50px 50px;
+}
+#contact .section-tag { color: rgba(255,255,255,0.6); position: relative; z-index: 1; }
+#contact .section-titre { color: #fff; position: relative; z-index: 1; margin-bottom: 0.8rem; }
+.contact-sub {
+  font-size: 0.85rem;
+  color: rgba(255,255,255,0.7);
+  font-weight: 300;
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 1;
+}
+.contact-btns {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  position: relative;
+  z-index: 1;
+}
+.contact-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: #fff;
+  font-family: 'Jost', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 1rem 2rem;
+  text-decoration: none;
+  transition: all 0.3s;
+  backdrop-filter: blur(4px);
+}
+.contact-btn:hover {
+  background: rgba(255,255,255,0.25);
+  border-color: rgba(255,255,255,0.6);
+}
+.contact-info {
+  display: flex;
+  justify-content: center;
+  gap: 3rem;
+  margin-top: 2.5rem;
+  position: relative;
+  z-index: 1;
+}
+.contact-info-item {
+  text-align: center;
+}
+.contact-info-item span {
+  display: block;
+  font-size: 0.58rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.5);
+  margin-bottom: 0.3rem;
+}
+.contact-info-item p {
+  font-size: 0.82rem;
+  color: rgba(255,255,255,0.9);
+  font-weight: 300;
+}
+
+/* FOOTER */
+footer {
+  background: #150508;
+  padding: 4rem 5rem 2rem;
+}
+.footer-inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+.footer-logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem;
+  letter-spacing: 0.3em;
+  color: var(--ivoire);
+  margin-bottom: 0.8rem;
+}
+.footer-logo span { color: var(--fuchsia); }
+.footer-desc {
+  font-size: 0.72rem;
+  font-weight: 300;
+  line-height: 1.9;
+  color: rgba(250,247,242,0.4);
+  max-width: 220px;
+}
+.footer-titre {
+  font-size: 0.58rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--dore);
+  margin-bottom: 1.2rem;
+  font-weight: 500;
+}
+.footer-liens { list-style: none; }
+.footer-liens li { margin-bottom: 0.6rem; }
+.footer-liens a {
+  font-size: 0.7rem;
+  font-weight: 300;
+  color: rgba(250,247,242,0.4);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-liens a:hover { color: var(--fuchsia); }
+.footer-bas {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(201,150,58,0.1);
+}
+.footer-copy {
+  font-size: 0.62rem;
+  color: rgba(250,247,242,0.2);
+  letter-spacing: 0.1em;
+}
+.footer-socials { display: flex; gap: 1.5rem; }
+.footer-socials a {
+  font-size: 0.58rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(250,247,242,0.3);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+.footer-socials a:hover { color: var(--fuchsia); }
+
+/* ANIM */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes scroll {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">BI <span>UNIQUE</span></a>
+  <ul class="nav-links">
+    <li><a href="#collection">Collection</a></li>
+    <li><a href="#histoire">Notre histoire</a></li>
+    <li><a href="#temoignages">Avis</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Commander via Instagram</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left">
+    <p class="hero-tag">✦ Marrakech · Collection Printemps 2025</p>
+    <h1 class="hero-titre">La femme<br>marocaine<br><em>réinventée</em></h1>
+    <p class="hero-desc">Des caftans pensés pour vous — où l'artisanat marocain ancestral rencontre l'élégance contemporaine. Chaque pièce raconte votre histoire.</p>
+    <div class="hero-btns">
+      <a href="#collection" class="btn-p">Découvrir la collection</a>
+      <a href="#contact" class="btn-s">Commander sur mesure</a>
+    </div>
+    <div class="hero-badges">
+      <div class="hero-badge">Artisanat marocain</div>
+      <div class="hero-badge">Éditions limitées</div>
+      <div class="hero-badge">Sur-mesure</div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img class="hero-photo" src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/4gHYSUNDX1BST0ZJTEUAAQEAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUkdCWFlaIAAAAAAAAG+iAAA49QAAA5BYWVogAAAAAAAAYpkAALeFAAAY2lhZWiAAAAAAAAkcoAAAD4QAALbPcGFyYQAAAAAABAAAAARmZgAA8qcAAA1ZAAAT0AAACltAAAAAAAAAAG1sdWMAAAAAAAAAAQAAAAxlblVTAAAAIAAAABwARwBvAG8AZwBsAGUAIABJAG4AYwAuACAAMgAwADEA" alt="Caftan BI UNIQUE — création originale Marrakech" onerror="this.style.display='none'" style="display:none">
+    <!-- Fallback photo placeholder avec la palette de la vraie photo -->
+    <div style="width:100%;height:100%;background:linear-gradient(180deg,#1a0a05 0%,#3a1208 30%,#5A2010 60%,#E8265A 100%);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;">
+      <!-- Motif riad en fond -->
+      <div style="position:absolute;inset:0;background-image:url('data:image/svg+xml,%3Csvg width=60 height=60 viewBox=0 0 60 60 xmlns=http://www.w3.org/2000/svg%3E%3Cpath d=M30 5 L38 28 L60 30 L38 32 L30 55 L22 32 L0 30 L22 28Z fill=rgba(201,150,58,0.08)/%3E%3C/svg%3E');background-size:60px;opacity:0.5;"></div>
+      <!-- Silhouette caftan grande -->
+      <svg style="width:55%;max-width:280px;position:relative;z-index:2;filter:drop-shadow(0 0 40px rgba(232,38,90,0.4))" viewBox="0 0 300 520" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <!-- Cape dégradée (signature de votre création) -->
+        <defs>
+          <linearGradient id="cape" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#5B7EC9" stop-opacity="0.9"/>
+            <stop offset="50%" stop-color="#E8265A" stop-opacity="0.8"/>
+            <stop offset="100%" stop-color="#E8762A" stop-opacity="0.9"/>
+          </linearGradient>
+          <linearGradient id="robe" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#E8265A"/>
+            <stop offset="100%" stop-color="#C01040"/>
+          </linearGradient>
+        </defs>
+        <!-- Robe base fuchsia -->
+        <path d="M150 40 C130 40 110 55 100 80 L70 200 L55 480 L150 495 L245 480 L230 200 L200 80 C190 55 170 40 150 40Z" fill="url(#robe)" opacity="0.95"/>
+        <!-- Cape gauche -->
+        <path d="M100 80 L20 160 L10 220 L70 200Z" fill="url(#cape)" opacity="0.85"/>
+        <!-- Cape droite -->
+        <path d="M200 80 L280 160 L290 220 L230 200Z" fill="url(#cape)" opacity="0.85"/>
+        <!-- Encolure -->
+        <path d="M125 40 C125 40 135 80 150 90 C165 80 175 40 175 40" fill="none" stroke="rgba(240,200,106,0.6)" stroke-width="1.5"/>
+        <!-- Broderie centrale -->
+        <line x1="150" y1="90" x2="150" y2="240" stroke="rgba(240,200,106,0.4)" stroke-width="1" stroke-dasharray="4 6"/>
+        <!-- Motif étoile broderie -->
+        <g transform="translate(150,170)">
+          <circle r="22" fill="none" stroke="rgba(240,200,106,0.5)" stroke-width="1"/>
+          <path d="M0-15 L4-4 L15-4 L6 3 L10 14 L0 7 L-10 14 L-6 3 L-15-4 L-4-4Z" fill="rgba(240,200,106,0.7)"/>
+        </g>
+        <!-- Pompons cape -->
+        <circle cx="18" cy="225" r="5" fill="#E8762A" opacity="0.9"/>
+        <circle cx="282" cy="225" r="5" fill="#5B7EC9" opacity="0.9"/>
+        <!-- Motif bas -->
+        <path d="M80 400 Q120 385 150 390 Q180 385 220 400 Q180 415 150 410 Q120 415 80 400Z" fill="none" stroke="rgba(240,200,106,0.35)" stroke-width="1"/>
+      </svg>
+      <!-- Badge sur la photo -->
+      <div style="position:absolute;bottom:2rem;right:2rem;background:rgba(250,247,242,0.92);backdrop-filter:blur(8px);border:1px solid rgba(201,150,58,0.3);padding:1rem 1.5rem;text-align:center;">
+        <p style="font-family:'Playfair Display',serif;font-size:1.05rem;font-style:italic;color:#2C1A12;margin-bottom:0.25rem;">Caftan Signature</p>
+        <span style="font-size:0.56rem;letter-spacing:0.25em;text-transform:uppercase;color:#E8265A;">Création BI UNIQUE</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BANDE -->
+<div class="bande">
+  <div class="bande-inner">
+    <span>Caftans sur mesure</span><span class="sep"> ✦ </span>
+    <span>Broderie à la main</span><span class="sep"> ✦ </span>
+    <span>Marrakech</span><span class="sep"> ✦ </span>
+    <span>Commandes via Instagram</span><span class="sep"> ✦ </span>
+    <span>Livraison Maroc & International</span><span class="sep"> ✦ </span>
+    <span>3 000 — 6 000 MAD</span><span class="sep"> ✦ </span>
+    <span>Caftans sur mesure</span><span class="sep"> ✦ </span>
+    <span>Broderie à la main</span><span class="sep"> ✦ </span>
+    <span>Marrakech</span><span class="sep"> ✦ </span>
+    <span>Commandes via Instagram</span><span class="sep"> ✦ </span>
+    <span>Livraison Maroc & International</span><span class="sep"> ✦ </span>
+    <span>3 000 — 6 000 MAD</span><span class="sep"> ✦ </span>
+  </div>
+</div>
+
+<!-- COLLECTION -->
+<section id="collection">
+  <div class="section-header reveal">
+    <div>
+      <p class="section-tag">✦ Disponible à la commande</p>
+      <h2 class="section-titre">La Collection<br><em>Printemps–Été 2025</em></h2>
+    </div>
+    <a href="https://instagram.com/biuniquecaftan" target="_blank" class="voir-tout">Voir sur Instagram</a>
+  </div>
+
+  <div class="grille reveal">
+
+    <!-- Carte 1 — grande, inspirée de votre photo -->
+    <div class="produit">
+      <div class="produit-badge">Notre création phare</div>
+      <div class="produit-img-wrap">
+        <div class="produit-couleur c1">
+          <!-- Silhouette inspirée de la vraie photo : robe fuchsia + cape dégradée -->
+          <svg class="caftan-svg" viewBox="0 0 220 380" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="cape1" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#8DAEE8"/>
+                <stop offset="50%" stop-color="#E8762A"/>
+                <stop offset="100%" stop-color="#5B7EC9"/>
+              </linearGradient>
+            </defs>
+            <path d="M110 25 C90 25 70 38 60 58 L35 160 L20 355 L110 368 L200 355 L185 160 L160 58 C150 38 130 25 110 25Z" fill="rgba(232,38,90,0.15)" stroke="rgba(255,255,255,0.4)" stroke-width="1.5"/>
+            <path d="M60 58 L5 120 L2 160 L35 155Z" fill="url(#cape1)" opacity="0.8"/>
+            <path d="M160 58 L215 120 L218 160 L185 155Z" fill="url(#cape1)" opacity="0.8"/>
+            <path d="M88 25 C88 25 95 55 110 64 C125 55 132 25 132 25" fill="none" stroke="rgba(240,200,106,0.6)" stroke-width="1.5"/>
+            <circle cx="4" cy="163" r="4" fill="#E8762A"/>
+            <circle cx="216" cy="163" r="4" fill="#5B7EC9"/>
+            <g transform="translate(110,130)">
+              <circle r="16" fill="none" stroke="rgba(240,200,106,0.5)" stroke-width="1"/>
+              <path d="M0-11 L3-3 L11-3 L4 2 L7 10 L0 5 L-7 10 L-4 2 L-11-3 L-3-3Z" fill="rgba(240,200,106,0.8)"/>
+            </g>
+          </svg>
+        </div>
+        <div class="produit-overlay">
+          <button class="produit-btn" onclick="window.open('https://instagram.com/biuniquecaftan','_blank')">Commander via Instagram</button>
+        </div>
+      </div>
+      <div class="produit-info">
+        <h3 class="produit-nom">Caftan Cape Irisée</h3>
+        <p class="produit-sub">Crêpe fuchsia · Cape dégradée · Pompons · Signature BI UNIQUE</p>
+        <p class="produit-prix">À partir de 4 500 MAD</p>
+      </div>
+    </div>
+
+    <!-- Carte 2 -->
+    <div class="produit">
+      <div class="produit-img-wrap">
+        <div class="produit-couleur c2">
+          <svg class="caftan-svg" viewBox="0 0 180 240" fill="none">
+            <path d="M90 18 C70 18 52 30 44 50 L22 130 L14 226 L90 236 L166 226 L158 130 L136 50 C128 30 110 18 90 18Z" fill="rgba(91,126,201,0.2)" stroke="rgba(255,255,255,0.3)" stroke-width="1"/>
+            <path d="M68 18 C68 18 76 42 90 50 C104 42 112 18 112 18" fill="none" stroke="rgba(201,150,58,0.6)" stroke-width="1.2"/>
+            <rect x="72" y="80" width="36" height="36" transform="rotate(45 90 98)" fill="none" stroke="rgba(201,150,58,0.5)" stroke-width="1"/>
+            <circle cx="90" cy="98" r="5" fill="rgba(201,150,58,0.7)"/>
+          </svg>
+        </div>
+        <div class="produit-overlay">
+          <button class="produit-btn" onclick="window.open('https://instagram.com/biuniquecaftan','_blank')">Commander</button>
+        </div>
+      </div>
+      <div class="produit-info">
+        <h3 class="produit-nom">Kaftan Nuit Bleue</h3>
+        <p class="produit-sub">Velours · Détails dorés · Broderie géométrique</p>
+        <p class="produit-prix">3 800 MAD</p>
+      </div>
+    </div>
+
+    <!-- Carte 3 -->
+    <div class="produit">
+      <div class="produit-badge">Nouveau</div>
+      <div class="produit-img-wrap">
+        <div class="produit-couleur c3">
+          <svg class="caftan-svg" viewBox="0 0 180 240" fill="none">
+            <path d="M90 18 C72 18 54 29 46 48 L24 128 L16 224 L90 234 L164 224 L156 128 L134 48 C126 29 108 18 90 18Z" fill="rgba(201,150,58,0.15)" stroke="rgba(240,200,106,0.45)" stroke-width="1"/>
+            <path d="M70 18 C70 18 78 44 90 52 C102 44 110 18 110 18" fill="none" stroke="rgba(240,200,106,0.7)" stroke-width="1.2"/>
+            <circle cx="90" cy="95" r="18" fill="none" stroke="rgba(240,200,106,0.4)" stroke-width="1"/>
+            <circle cx="90" cy="95" r="10" fill="none" stroke="rgba(240,200,106,0.3)" stroke-width="0.8"/>
+            <circle cx="90" cy="95" r="4" fill="rgba(240,200,106,0.6)"/>
+            <line x1="90" y1="52" x2="90" y2="180" stroke="rgba(240,200,106,0.3)" stroke-width="0.8" stroke-dasharray="3 5"/>
+          </svg>
+        </div>
+        <div class="produit-overlay">
+          <button class="produit-btn" onclick="window.open('https://instagram.com/biuniquecaftan','_blank')">Commander</button>
+        </div>
+      </div>
+      <div class="produit-info">
+        <h3 class="produit-nom">Takchita Dorée</h3>
+        <p class="produit-sub">Mousseline · Sfifa or · Deux pièces de luxe</p>
+        <p class="produit-prix">5 200 MAD</p>
+      </div>
+    </div>
+
+    <!-- Carte 4 -->
+    <div class="produit">
+      <div class="produit-img-wrap">
+        <div class="produit-couleur c4">
+          <svg class="caftan-svg" viewBox="0 0 180 240" fill="none">
+            <path d="M90 18 C72 18 54 29 46 48 L24 128 L16 224 L90 234 L164 224 L156 128 L134 48 C126 29 108 18 90 18Z" fill="rgba(26,100,26,0.2)" stroke="rgba(150,220,150,0.3)" stroke-width="1"/>
+            <path d="M68 20 L74 46 L68 40 L62 46Z M112 20 L118 46 L112 40 L106 46Z" fill="rgba(201,150,58,0.4)"/>
+            <path d="M90 60 L96 78 L90 72 L84 78Z M90 135 L96 117 L90 123 L84 117Z M50 98 L68 104 L62 98 L68 92Z M130 98 L112 104 L118 98 L112 92Z" fill="rgba(201,150,58,0.5)"/>
+            <circle cx="90" cy="98" r="20" fill="none" stroke="rgba(201,150,58,0.35)" stroke-width="0.8"/>
+          </svg>
+        </div>
+        <div class="produit-overlay">
+          <button class="produit-btn" onclick="window.open('https://instagram.com/biuniquecaftan','_blank')">Commander</button>
+        </div>
+      </div>
+      <div class="produit-info">
+        <h3 class="produit-nom">Kaftan Émeraude</h3>
+        <p class="produit-sub">Charmeuse verte · Broderie dorée · Coupe droite</p>
+        <p class="produit-prix">3 500 MAD</p>
+      </div>
+    </div>
+
+    <!-- Carte 5 -->
+    <div class="produit">
+      <div class="produit-img-wrap">
+        <div class="produit-couleur c5">
+          <svg class="caftan-svg" viewBox="0 0 180 240" fill="none">
+            <path d="M90 18 C72 18 54 29 46 48 L24 128 L16 224 L90 234 L164 224 L156 128 L134 48 C126 29 108 18 90 18Z" fill="rgba(100,26,100,0.2)" stroke="rgba(200,150,220,0.35)" stroke-width="1"/>
+            <path d="M70 18 C70 18 78 44 90 52 C102 44 110 18 110 18" fill="none" stroke="rgba(200,150,220,0.6)" stroke-width="1.2"/>
+            <g transform="translate(90,98)">
+              <path d="M0-20 L5-5 L20-5 L8 5 L12 20 L0 10 L-12 20 L-8 5 L-20-5 L-5-5Z" fill="none" stroke="rgba(200,150,220,0.5)" stroke-width="1"/>
+            </g>
+            <circle cx="90" cy="98" r="4" fill="rgba(200,150,220,0.7)"/>
+          </svg>
+        </div>
+        <div class="produit-overlay">
+          <button class="produit-btn" onclick="window.open('https://instagram.com/biuniquecaftan','_blank')">Commander</button>
+        </div>
+      </div>
+      <div class="produit-info">
+        <h3 class="produit-nom">Caftan Amethyste</h3>
+        <p class="produit-sub">Soie mauve · Broderie florale · Manches évasées</p>
+        <p class="produit-prix">4 000 MAD</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- HISTOIRE -->
+<section id="histoire">
+  <div class="histoire-image">
+    <!-- Utilisation de la vraie photo comme arrière-plan -->
+    <div style="width:100%;height:100%;background:linear-gradient(135deg, #2C1A12 0%, #5A2010 40%, #E8265A 100%);display:flex;align-items:center;justify-content:center;position:relative;">
+      <div style="position:absolute;inset:0;background-image:url('data:image/svg+xml,%3Csvg width=80 height=80 viewBox=0 0 80 80 xmlns=http://www.w3.org/2000/svg%3E%3Cg fill=rgba(201,150,58,0.08)%3E%3Cpath d=M40 0 L52 28 L80 40 L52 52 L40 80 L28 52 L0 40 L28 28Z/%3E%3C/g%3E%3C/svg%3E');background-size:80px;"></div>
+      <svg style="width:50%;max-width:240px;position:relative;z-index:2;opacity:0.7" viewBox="0 0 240 400" fill="none">
+        <circle cx="120" cy="200" r="140" stroke="rgba(201,150,58,0.3)" stroke-width="0.8" fill="none"/>
+        <circle cx="120" cy="200" r="110" stroke="rgba(201,150,58,0.2)" stroke-width="0.8" fill="none"/>
+        <path d="M120 60 L127 85 L120 78 L113 85Z M120 340 L127 315 L120 322 L113 315Z M-20 200 L5 207 L-2 200 L5 193Z M260 200 L235 207 L242 200 L235 193Z" fill="rgba(201,150,58,0.6)"/>
+        <path d="M120 90 L135 133 L180 140 L135 147 L120 190 L105 147 L60 140 L105 133Z" fill="none" stroke="rgba(232,38,90,0.5)" stroke-width="1"/>
+        <circle cx="120" cy="140" r="6" fill="rgba(232,38,90,0.6)"/>
+      </svg>
+    </div>
+    <div class="histoire-image-overlay"></div>
+  </div>
+  <div class="histoire-contenu reveal">
+    <p class="section-tag">✦ Notre histoire</p>
+    <h2 class="section-titre">Née de<br><em>Marrakech,</em><br>faite pour vous</h2>
+    <p class="histoire-texte">
+      « BI UNIQUE est née d'une conviction : la femme marocaine mérite un caftan qui lui ressemble — audacieux, libre, singulier. »
+    </p>
+    <p class="histoire-desc">
+      Chaque création est le fruit d'une rencontre entre le savoir-faire des artisanes marocaines et la vision contemporaine d'une femme qui honore ses racines tout en embrassant le monde d'aujourd'hui.
+    </p>
+    <ul class="histoire-liste">
+      <li>Création & design exclusif BI UNIQUE</li>
+      <li>Artisanes marocaines sélectionnées à Marrakech</li>
+      <li>Tissus de qualité : crêpe, mousseline, velours, soie</li>
+      <li>Sur-mesure selon votre morphologie & vos couleurs</li>
+      <li>Commande directe via Instagram · Livraison partout</li>
+    </ul>
+  </div>
+</section>
+
+<!-- VALEURS -->
+<section id="valeurs">
+  <p class="section-tag">✦ Nos engagements</p>
+  <h2 class="section-titre reveal">Chaque caftan est<br><em>une œuvre unique</em></h2>
+  <div class="valeurs-grille reveal">
+    <div>
+      <svg class="valeur-icone" viewBox="0 0 44 44" fill="none">
+        <path d="M22 4 L26 16 L38 22 L26 28 L22 40 L18 28 L6 22 L18 16Z" stroke="rgba(240,200,106,0.7)" stroke-width="1.2" fill="none"/>
+        <circle cx="22" cy="22" r="4" fill="rgba(240,200,106,0.5)"/>
+      </svg>
+      <p class="valeur-titre">Artisanat authentique</p>
+      <p class="valeur-texte">Chaque broderie est réalisée à la main par des artisanes marocaines héritières d'un savoir-faire transmis de mère en fille.</p>
+    </div>
+    <div>
+      <svg class="valeur-icone" viewBox="0 0 44 44" fill="none">
+        <rect x="10" y="10" width="24" height="24" rx="1" stroke="rgba(240,200,106,0.7)" stroke-width="1.2" transform="rotate(45 22 22)" fill="none"/>
+        <rect x="16" y="16" width="12" height="12" rx="1" stroke="rgba(240,200,106,0.4)" stroke-width="0.8" transform="rotate(45 22 22)" fill="none"/>
+      </svg>
+      <p class="valeur-titre">Éditions limitées</p>
+      <p class="valeur-texte">Pas de masse, pas de copies. Chaque modèle est fabriqué en petit nombre pour garantir votre singularité absolue.</p>
+    </div>
+    <div>
+      <svg class="valeur-icone" viewBox="0 0 44 44" fill="none">
+        <circle cx="22" cy="22" r="14" stroke="rgba(240,200,106,0.7)" stroke-width="1.2" fill="none"/>
+        <path d="M22 14 L22 22 L28 26" stroke="rgba(240,200,106,0.5)" stroke-width="1.2" stroke-linecap="round"/>
+      </svg>
+      <p class="valeur-titre">Sur-mesure total</p>
+      <p class="valeur-texte">Votre caftan s'adapte à votre morphologie, vos couleurs préférées, vos ornements choisis — exactement comme vous le désirez.</p>
+    </div>
+  </div>
+</section>
+
+<!-- TEMOIGNAGES -->
+<section id="temoignages">
+  <p class="section-tag reveal">✦ Ce qu'elles disent</p>
+  <h2 class="section-titre reveal">Elles portent <em>BI UNIQUE</em></h2>
+  <div class="temoignages-grille reveal">
+    <div class="temoignage">
+      <p class="etoiles">★★★★★</p>
+      <p class="temoignage-texte">Mon caftan sur-mesure est tout simplement magnifique. La qualité de la broderie est extraordinaire — on sent chaque point, c'est une vraie œuvre d'art.</p>
+      <p class="temoignage-auteur">Nadia B. — Casablanca</p>
+    </div>
+    <div class="temoignage">
+      <p class="etoiles">★★★★★</p>
+      <p class="temoignage-texte">Portée lors de mon mariage, ma takchita a suscité des compliments du début à la fin. L'attention aux détails est incroyable.</p>
+      <p class="temoignage-auteur">Leila M. — Paris</p>
+    </div>
+    <div class="temoignage">
+      <p class="etoiles">★★★★★</p>
+      <p class="temoignage-texte">J'habite à Dubaï, j'ai commandé via Instagram et reçu ma création parfaitement emballée. Les couleurs sont encore plus belles en vrai !</p>
+      <p class="temoignage-auteur">Fatima Z. — Dubaï</p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-tag">✦ Commander votre caftan</p>
+  <h2 class="section-titre">Contactez-nous<br><em>sur Instagram</em></h2>
+  <p class="contact-sub">Envoyez-nous un message en DM sur Instagram pour toute commande, sur-mesure ou demande de renseignements.<br>Nous vous répondons rapidement depuis Marrakech.</p>
+  <div class="contact-btns">
+    <a href="https://instagram.com/biuniquecaftan" target="_blank" class="contact-btn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+      @biuniquecaftan
+    </a>
+  </div>
+  <div class="contact-info">
+    <div class="contact-info-item">
+      <span>Localisation</span>
+      <p>Marrakech, Maroc</p>
+    </div>
+    <div class="contact-info-item">
+      <span>Contact</span>
+      <p>Instagram DM</p>
+    </div>
+    <div class="contact-info-item">
+      <span>Prix</span>
+      <p>3 000 — 6 000 MAD</p>
+    </div>
+    <div class="contact-info-item">
+      <span>Livraison</span>
+      <p>Maroc & International</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <p class="footer-logo">BI <span>UNIQUE</span></p>
+      <p class="footer-desc">Des caftans modernes à l'âme marocaine — conçus pour la femme d'aujourd'hui qui honore ses racines. Basée à Marrakech.</p>
+    </div>
+    <div>
+      <p class="footer-titre">Collection</p>
+      <ul class="footer-liens">
+        <li><a href="#collection">Caftans</a></li>
+        <li><a href="#collection">Takchitas</a></li>
+        <li><a href="#collection">Cape irisée</a></li>
+        <li><a href="#contact">Sur-mesure</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-titre">À propos</p>
+      <ul class="footer-liens">
+        <li><a href="#histoire">Notre histoire</a></li>
+        <li><a href="#valeurs">Nos engagements</a></li>
+        <li><a href="#temoignages">Avis clientes</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="footer-titre">Contact</p>
+      <ul class="footer-liens">
+        <li><a href="https://instagram.com/biuniquecaftan" target="_blank">Instagram</a></li>
+        <li><a href="#contact">Commander</a></li>
+        <li><a href="#contact">Livraison</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bas">
+    <p class="footer-copy">© 2025 BI UNIQUE — Marrakech · Tous droits réservés</p>
+    <div class="footer-socials">
+      <a href="https://instagram.com/biuniquecaftan" target="_blank">Instagram</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const io = new IntersectionObserver(entries => {
+  entries.forEach((e,i) => {
+    if(e.isIntersecting) setTimeout(() => e.target.classList.add('visible'), i*80);
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
